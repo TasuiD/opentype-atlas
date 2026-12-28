@@ -131,3 +131,9 @@
 |112|[Uh-Oh Mono · uhohmono](https://taylor.fyi/smartfonts/uhohmono/)|[原文件](fonts/uhohmono.woff2)|[OFL 1.1](licenses/uhohmono.txt)|
 |113|[Bible Font · biblefont](https://taylor.fyi/smartfonts/biblefont/)|[原文件](fonts/biblefont.woff2)|[OFL 1.1](licenses/biblefont.txt)|
 |114|[Slop Sans KR · slopsanskr](https://taylor.fyi/smartfonts/slopsanskr/)|[原文件](fonts/slopsanskr.woff2)|[OFL 1.1](licenses/slopsanskr.txt)|
+
+## 检索说明
+
+- 文种按核心使用场景多选，不能据此推断完整字符覆盖范围。阿拉伯字母也用于波斯语。图形、数字和其他功能可与文字类别重叠。
+- 彩色字体按文件内 COLR、SVG、CBDT、sbix 表识别，系列中有一款符合即纳入。Kut Mono Swatch 的样本含 COLR，仅提供原站入口。
+- 时间排序采用有依据的版本发布、作者公开展示或文章日期。点击详情中的日期可查看来源。只有提交记录的条目保留开发时间线索，不以提交日代替发布日期。

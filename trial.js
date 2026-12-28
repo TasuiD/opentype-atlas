@@ -155,7 +155,7 @@ function openCard(){
  const i=x.i,list=faces[i],urls=new Map([[x.u,x.u.includes('github.com')?'GitHub':'项目主页']]);
  for(const [k,u] of Object.entries(x.l))if(!urls.has(u))urls.set(u,k==='试打'?'外部试打':k);
  const toast=$('toast');
- modal.innerHTML='<button id="close" aria-label="关闭">✕</button><div id="top"></div><div class="info"><h2 id="project">'+esc(x.n)+'</h2><small>'+esc(x.a)+'　·　'+x.c+'</small><p>'+esc(stories[i])+'</p><div id="work"></div><div class="row">'+[...urls].map(([u,k],j)=>'<a class="'+(j?'':'dark')+'" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+k+'</a>').join('')+'<button id="link">复制链接</button></div><div id="license" class="credits"></div></div>';
+ modal.innerHTML='<button id="close" aria-label="关闭">✕</button><div id="top"></div><div class="info"><h2 id="project">'+esc(x.n)+'</h2><small>'+esc(x.a)+'　·　'+x.c+'</small>'+detailTags(x)+'<p>'+esc(stories[i])+'</p><div id="work"></div><div class="row">'+[...urls].map(([u,k],j)=>'<a class="'+(j?'':'dark')+'" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+k+'</a>').join('')+'<button id="link">复制链接</button></div><div id="license" class="credits"></div></div>';
  modal.setAttribute('aria-labelledby','project');modal.append(toast);
  $('close').onclick=()=>modal.close();$('link').onclick=()=>copy(location.href);
  if(!modal.open)modal.showModal();modal.scrollTop=0;

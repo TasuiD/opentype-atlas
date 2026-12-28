@@ -1183,3 +1183,4 @@ const facets={
   "devLink": "https://github.com/coldtbrew/slop-sans-ko/commit/2e0d32588175cd96beb9a9e8f7d421f14ec7e456"
  }
 };
+Object.assign(facets,{"115": {"scripts": ["数字与符号", "图标与图形"], "color": ["COLR"]}, "116": {"scripts": ["数字与符号", "图标与图形"], "color": ["COLR"]}, "117": {"scripts": ["拉丁", "数字与符号"], "color": ["COLR"]}, "118": {"scripts": ["拉丁", "图标与图形"], "color": ["COLR"]}, "119": {"scripts": ["拉丁"], "color": ["COLR"]}, "120": {"scripts": ["拉丁", "数字与符号"], "color": ["COLR"]}});

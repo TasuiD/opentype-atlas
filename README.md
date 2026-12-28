@@ -132,6 +132,19 @@
 |113|[Bible Font · biblefont](https://taylor.fyi/smartfonts/biblefont/)|[原文件](fonts/biblefont.woff2)|[OFL 1.1](licenses/biblefont.txt)|
 |114|[Slop Sans KR · slopsanskr](https://taylor.fyi/smartfonts/slopsanskr/)|[原文件](fonts/slopsanskr.woff2)|[OFL 1.1](licenses/slopsanskr.txt)|
 
+## Smart Fonts 系列单款
+
+第 115–120 项为第 31 项内的独立试打入口，共用原文件和许可。全站 120 张卡片对应 114 个项目或系列。
+
+|编号|单款与外部演示|文件|许可及声明|
+|---|---|---|---|
+|115|[Geist Charts](https://taylor.fyi/smartfonts/geistcharts/)|[原文件](fonts/cyzeCharts.woff2)|[OFL 1.1](licenses/cyzeCharts.txt)|
+|116|[Geist Hex](https://taylor.fyi/smartfonts/geisthex/)|[原文件](fonts/cyzeHex.woff2)|[OFL 1.1](licenses/cyzeHex.txt)|
+|117|[Geist Secrets](https://taylor.fyi/smartfonts/geistsecrets/)|[原文件](fonts/cyzeSecrets.woff2)|[OFL 1.1](licenses/cyzeSecrets.txt)|
+|118|[Geist Shortcuts](https://taylor.fyi/smartfonts/geistshortcuts/)|[原文件](fonts/cyzeShortcuts.woff2)|[OFL 1.1](licenses/cyzeShortcuts.txt)|
+|119|[Geist Subtext](https://taylor.fyi/smartfonts/geistsubtext/)|[原文件](fonts/cyzeSubtext.woff2)|[OFL 1.1](licenses/cyzeSubtext.txt)|
+|120|[Geist Spoilers](https://taylor.fyi/smartfonts/geistspoilers/)|[原文件](fonts/cyzeSpoilers.woff2)|[OFL 1.1](licenses/cyzeSpoilers.txt)|
+
 ## 检索说明
 
 - 文种按核心使用场景多选，不能据此推断完整字符覆盖范围。阿拉伯字母也用于波斯语。图形、数字和其他功能可与文字类别重叠。

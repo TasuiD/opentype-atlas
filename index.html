@@ -58,7 +58,7 @@ let saved=[];try{saved=JSON.parse(localStorage.otSaved||'[]')}catch{}let favorit
 const names=['全部','拉丁','汉字','假名','阿拉伯','谚文','西里尔','图标与图形','数字与符号','其他功能'];
 const playNames=['全部','游戏','语言','智能识别','编程计算','图形排版'];
 const playGroups=[[],[3,4],[7],[2],[0,1,8],[5,6,13]];
-let colorOnly=false,play=0;
+let colorOnly=false,playFilter=0;
 function renderTags(id,labels,selected){
  const nav=$(id);
  if(!nav.children.length)nav.innerHTML=labels.map((s,j)=>'<button data-t="'+j+'">'+s+'</button>').join('');
@@ -91,15 +91,15 @@ function render(){
  stopPreview();
  const q=$('q').value.trim().toLowerCase(),sort=$('sort').value,cat=$('cats').value;
  const pool=data.filter(x=>(!$('only').checked||faces[x.i])&&(!favorite||saved.includes(x.i))&&(!colorOnly||facets[x.i].color.length)&&(!cat||x.c===cat)&&[x.a,x.c,x.d,x.n,x.s,...facets[x.i].scripts,...(faces[x.i]||[]).map(f=>f.label||f.text)].join(' ').toLowerCase().includes(q));
- filtered=pool.filter(x=>(!play||playGroups[play].includes(groups.indexOf(x.c)))&&(!tab||facets[x.i].scripts.includes(names[tab])));
+ filtered=pool.filter(x=>(!playFilter||playGroups[playFilter].includes(groups.indexOf(x.c)))&&(!tab||facets[x.i].scripts.includes(names[tab])));
  const dated=sort==='old'||sort==='new';
  if(dated)filtered.sort((a,b)=>dateOrder(a,b,sort==='old'?1:-1));
  if(sort==='az'||sort==='za')filtered.sort((a,b)=>byName(a,b)*(sort==='az'?1:-1));
- renderTags('plays',playNames,play);
+ renderTags('plays',playNames,playFilter);
  renderTags('tabs',names,tab);
  $('count').textContent=filtered.length+' 个项目';
  $('why').textContent=dated?'按可核实的版本发布或作者公开日期排序，未核实的排在末尾。':colorOnly?'以字体文件内的彩色表为准，系列中至少一款含彩色表。':'';
- $('clear').hidden=!(q||tab||play||favorite||colorOnly||cat||$('only').checked||sort!=='pick');
+ $('clear').hidden=!(q||tab||playFilter||favorite||colorOnly||cat||$('only').checked||sort!=='pick');
  $('color').classList.toggle('on',colorOnly);$('color').setAttribute('aria-pressed',colorOnly);
  $('fav').innerHTML=icon(favorite)+'收藏夹'+(saved.length?' '+saved.length:'');$('fav').className=favorite?'on':'';
  $('empty').hidden=filtered.length>0;
@@ -111,11 +111,11 @@ function render(){
  }).join('')
 }
 function reset(){
- $('only').checked=false;play=tab=0;$('plays').scrollLeft=0;favorite=colorOnly=false;$('cats').value=$('q').value='';$('sort').value='pick';$('tabs').scrollLeft=0;render()
+ $('only').checked=false;playFilter=tab=0;$('plays').scrollLeft=0;favorite=colorOnly=false;$('cats').value=$('q').value='';$('sort').value='pick';$('tabs').scrollLeft=0;render()
 }
 $('q').oninput=render;$('sort').onchange=render;
-$('cats').onchange=()=>{play=0;render()};
-$('plays').onclick=e=>{if(e.target.dataset.t!==undefined){play=+e.target.dataset.t;$('cats').value='';render()}};
+$('cats').onchange=()=>{playFilter=0;render()};
+$('plays').onclick=e=>{if(e.target.dataset.t!==undefined){playFilter=+e.target.dataset.t;$('cats').value='';render()}};
 $('reset').onclick=$('clear').onclick=reset;
 $('fav').onclick=()=>{favorite=!favorite;render()};
 $('color').onclick=()=>{colorOnly=!colorOnly;render()};

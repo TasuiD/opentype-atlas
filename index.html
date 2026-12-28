@@ -23,7 +23,8 @@
    </select>
   </div>
  </div>
- <div class="scriptRow"><strong>文种与用途</strong><nav id="tabs" aria-label="按文字或用途筛选"></nav></div>
+ <div class="scriptRow" style="margin-bottom:12px"><strong>创意玩法</strong><nav id="plays" aria-label="创意玩法"></nav></div>
+ <div class="scriptRow"><strong>文种标签</strong><nav id="tabs" aria-label="按文字或用途筛选"></nav></div>
  <div class="summary"><span id="count" aria-live="polite"></span><span id="why"></span><button id="clear">清除筛选</button></div>
 </div>
 <section id="gallery"></section><div id="empty" hidden>没有匹配的项目　<button id="reset">查看全部</button></div><footer>OpenType Atlas　·　非商业学习交流　·　封面为玩法示意，悬停预览注明来源。试打内容只在本页处理。<br><a href="https://github.com/TasuiD/opentype-atlas#readme" target="_blank" rel="noopener">字体来源与授权</a>　·　Fontemon by coderelay.io　·　Slop Sans powered by <a href="https://ecogpt.com">EcoGPT</a></footer></main>
@@ -55,7 +56,18 @@ else{let s=({44:'Hello / Hola',45:'1797996400',65:'LIVE!',11:'◐ ◑ ◒',52:'T
 return '<div class="art" style="background:'+bg+'"><svg aria-hidden="true" viewBox="0 0 360 196">'+v+'</svg></div>'}
 let saved=[];try{saved=JSON.parse(localStorage.otSaved||'[]')}catch{}let favorite=false,filtered=[],tab=0;
 const names=['全部','拉丁','汉字','假名','阿拉伯','谚文','西里尔','图标与图形','数字与符号','其他功能'];
-let colorOnly=false;
+const playNames=['全部','游戏','语言','智能识别','编程计算','图形排版'];
+const playGroups=[[],[3,4],[7],[2],[0,1,8],[5,6,13]];
+let colorOnly=false,play=0;
+function renderTags(id,labels,selected){
+ const nav=$(id);
+ if(!nav.children.length)nav.innerHTML=labels.map((s,j)=>'<button data-t="'+j+'">'+s+'</button>').join('');
+ Array.from(nav.children).forEach((el,j)=>{
+  el.classList.toggle('on',j===selected);
+  el.setAttribute('aria-pressed',j===selected);
+  if(id==='plays')el.textContent=labels[j]+(j===selected?' '+filtered.length:'');
+ });
+}
 const alphabet=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const byName=(a,b)=>alphabet.compare(a.n.replace(/^词方 /,''),b.n.replace(/^词方 /,''));
 function dateOrder(a,b,sign){
@@ -79,15 +91,15 @@ function render(){
  stopPreview();
  const q=$('q').value.trim().toLowerCase(),sort=$('sort').value,cat=$('cats').value;
  const pool=data.filter(x=>(!$('only').checked||faces[x.i])&&(!favorite||saved.includes(x.i))&&(!colorOnly||facets[x.i].color.length)&&(!cat||x.c===cat)&&[x.a,x.c,x.d,x.n,x.s,...facets[x.i].scripts,...(faces[x.i]||[]).map(f=>f.label||f.text)].join(' ').toLowerCase().includes(q));
- filtered=pool.filter(x=>!tab||facets[x.i].scripts.includes(names[tab]));
+ filtered=pool.filter(x=>(!play||playGroups[play].includes(groups.indexOf(x.c)))&&(!tab||facets[x.i].scripts.includes(names[tab])));
  const dated=sort==='old'||sort==='new';
  if(dated)filtered.sort((a,b)=>dateOrder(a,b,sort==='old'?1:-1));
  if(sort==='az'||sort==='za')filtered.sort((a,b)=>byName(a,b)*(sort==='az'?1:-1));
- if(!$('tabs').children.length)$('tabs').innerHTML=names.map((s,j)=>'<button data-t="'+j+'">'+s+'</button>').join('');
- Array.from($('tabs').children).forEach((el,j)=>{el.classList.toggle('on',j===tab);el.setAttribute('aria-pressed',j===tab)});
+ renderTags('plays',playNames,play);
+ renderTags('tabs',names,tab);
  $('count').textContent=filtered.length+' 个项目';
  $('why').textContent=dated?'按可核实的版本发布或作者公开日期排序，未核实的排在末尾。':colorOnly?'以字体文件内的彩色表为准，系列中至少一款含彩色表。':'';
- $('clear').hidden=!(q||tab||favorite||colorOnly||cat||$('only').checked||sort!=='pick');
+ $('clear').hidden=!(q||tab||play||favorite||colorOnly||cat||$('only').checked||sort!=='pick');
  $('color').classList.toggle('on',colorOnly);$('color').setAttribute('aria-pressed',colorOnly);
  $('fav').innerHTML=icon(favorite)+'收藏夹'+(saved.length?' '+saved.length:'');$('fav').className=favorite?'on':'';
  $('empty').hidden=filtered.length>0;
@@ -99,9 +111,11 @@ function render(){
  }).join('')
 }
 function reset(){
- $('only').checked=false;tab=0;favorite=colorOnly=false;$('cats').value=$('q').value='';$('sort').value='pick';$('tabs').scrollLeft=0;render()
+ $('only').checked=false;play=tab=0;$('plays').scrollLeft=0;favorite=colorOnly=false;$('cats').value=$('q').value='';$('sort').value='pick';$('tabs').scrollLeft=0;render()
 }
-$('q').oninput=render;$('cats').onchange=$('sort').onchange=render;
+$('q').oninput=render;$('sort').onchange=render;
+$('cats').onchange=()=>{play=0;render()};
+$('plays').onclick=e=>{if(e.target.dataset.t!==undefined){play=+e.target.dataset.t;$('cats').value='';render()}};
 $('reset').onclick=$('clear').onclick=reset;
 $('fav').onclick=()=>{favorite=!favorite;render()};
 $('color').onclick=()=>{colorOnly=!colorOnly;render()};

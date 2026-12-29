@@ -1,6 +1,6 @@
 # OpenType Atlas
 
-[在线图鉴](https://zhiruizhang.com/opentype-atlas/) · 非商业学习交流。下列字体保持原始文件，权利归各自作者；公开仓库不为字体重新授权。由各条目链接进入作者站或 [Taylor 目录](https://taylor.fyi/smartfonts/licenses/) 查看来源。授权文件内含 SHA-256、署名和附带声明。未托管项目只提供示意与原站入口。
+[在线图鉴](https://tasuid.github.io/opentype-atlas/) · 非商业学习交流。下列字体保持原始文件，权利归各自作者；公开仓库不为字体重新授权。由各条目链接进入作者站或 [Taylor 目录](https://taylor.fyi/smartfonts/licenses/) 查看来源。授权文件内含 SHA-256、署名和附带声明。未托管项目只提供示意与原站入口。
 
 - Fontemon by [coderelay.io](https://coderelay.io) 只限署名非商业分享。
 - Slop Sans · Powered by [EcoGPT](https://ecogpt.com) · [ecogpt/dualdet-v3-9b](https://huggingface.co/ecogpt/dualdet-v3-9b)。

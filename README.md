@@ -134,7 +134,7 @@
 
 ## Smart Fonts 系列单款
 
-第 115–120 项为第 31 项内的独立试打入口，共用原文件和许可。全站 120 张卡片对应 114 个项目或系列。
+第 115–120 项为第 31 项内的独立试打入口，共用原文件和许可。
 
 |编号|单款与外部演示|文件|许可及声明|
 |---|---|---|---|
@@ -144,6 +144,25 @@
 |118|[Geist Shortcuts](https://taylor.fyi/smartfonts/geistshortcuts/)|[原文件](fonts/cyzeShortcuts.woff2)|[OFL 1.1](licenses/cyzeShortcuts.txt)|
 |119|[Geist Subtext](https://taylor.fyi/smartfonts/geistsubtext/)|[原文件](fonts/cyzeSubtext.woff2)|[OFL 1.1](licenses/cyzeSubtext.txt)|
 |120|[Geist Spoilers](https://taylor.fyi/smartfonts/geistspoilers/)|[原文件](fonts/cyzeSpoilers.woff2)|[OFL 1.1](licenses/cyzeSpoilers.txt)|
+
+## 2026-12-29 增补
+
+|编号|项目与来源|文件|许可及声明|
+|---|---|---|---|
+|121|[Neuron.ttf · Harbor](https://glyphs.maxbridgland.com)|外部演示|训练素材有声明，未确认 Harbor 字体本身的再分发授权。|
+|122|[麻雀體 maa4zoek3](https://maa4zoek3.chocology.dev/)|[原文件](fonts/ot122.woff2)|[OFL 1.1 + I.Mahjong](licenses/ot122.txt)|
+|123|[SURI](https://suri.professorlee.work/)|外部演示|Linux 字体含 GPL 内核，完整对应源码的分发安排待核。|
+|124|[Chess.ttf](https://mahdi.ch/chess.ttf/)|[原文件](fonts/ot124.ttf)|[OFL 1.1](licenses/ot124.txt)|
+|125|[Pocket TTF · Tall Bold](https://ameroyer.github.io/portfolio/2026-12-27-pocketttf/)|[原文件](fonts/ot125.woff2)|[OFL 1.1](licenses/ot125.txt)|
+|126|[Slant](https://doppeyfr67.github.io/slant/)|[原文件](fonts/ot126.woff2)|[OFL 1.1](licenses/ot126.txt)|
+|127|[TexFont](https://theblazehen.github.io/texfont/)|[原文件](fonts/ot127.woff2)|[GUST / LPPL 1.3c](licenses/ot127.txt)|
+|128|[vim.ttf](https://skorokithakis.github.io/vim.ttf/)|外部演示|仅核实底字许可，未确认生成字体整体的分发许可。|
+|129|[夜鹭拼音文楷](https://tasuid.github.io/YeluPinyin/)|[原文件](fonts/ot129.ttf)|[OFL 1.1](licenses/ot129.txt)|
+|130|[Kasra کسره](https://ramzxy.github.io/kasra/)|[原文件](fonts/ot130.woff2)|[OFL 1.1](licenses/ot130.txt)|
+|131|[Dead Circuit II: Aftershock](https://samoshi.github.io/font-crazy/)|[原文件](fonts/ot131.woff2)|[MIT](licenses/ot131.txt)|
+|132|[Sentiment Sans](https://sentimentsans.com/)|[原文件](fonts/ot132.woff2)|[OFL 1.1](licenses/ot132.txt)|
+|133|[Base64 Sans](https://pro-2684.codeberg.page/Fontomata/)|[原文件](fonts/ot133.woff2)|[DejaVu / Bitstream Vera](licenses/ot133.txt)|
+|134|[Ordalie Sans Redline](https://ordalie.com/en/foundry/)|[原文件](fonts/ot134.woff2)|[OFL 1.1](licenses/ot134.txt)|
 
 ## 检索说明
 

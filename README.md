@@ -169,3 +169,16 @@
 - 文种按核心使用场景多选，不能据此推断完整字符覆盖范围。阿拉伯字母也用于波斯语。图形、数字和其他功能可与文字类别重叠。
 - 彩色字体按文件内 COLR、SVG、CBDT、sbix 表识别，系列中有一款符合即纳入。Kut Mono Swatch 的样本含 COLR，仅提供原站入口。
 - 时间排序采用有依据的版本发布、作者公开展示或文章日期。点击详情中的日期可查看来源。只有提交记录的条目保留开发时间线索，不以提交日代替发布日期。
+
+## 2027-01-01 增补
+
+|编号|项目|字体|许可|
+|---|---|---|---|
+|135|[Glimpse Sans · glimpsesans](https://unography.github.io/GlimpseSans/)|[原文件](fonts/glimpsesans.woff2)|[OFL 1.1](licenses/glimpsesans.txt)|
+|135|[Glimpse Sans · emotions](https://unography.github.io/GlimpseSans/)|[原文件](fonts/emotions.woff2)|[OFL 1.1](licenses/emotions.txt)|
+|136|[SmartOT AirportCodes · airport](https://danielquisek.github.io/smart-ot-experiments/)|[原文件](fonts/airport.woff2)|[OFL 1.1](licenses/airport.txt)|
+|137|[Typewarp](https://twlite.github.io/typewarp/)|外部演示|生成字体标注 OFL，具体语言包和第三方声明尚待逐文件核验。
+|138|[Typewriteer · typewriteer](https://github.com/saleiva/typewriteer)|[原文件](fonts/typewriteer.woff2)|[OFL 1.1](licenses/typewriteer.txt)|
+|139|[Glimpse Sans Redact · glimpsesansredact](https://unography.github.io/GlimpseSans/#redact)|[原文件](fonts/glimpsesansredact.woff2)|[OFL 1.1](licenses/glimpsesansredact.txt)|
+|140|[Wavefont · wavefont](https://dy.github.io/wavefont/)|[原文件](fonts/wavefont.woff2)|[OFL 1.1](licenses/wavefont.txt)|
+|141|[chess.ttf · Fernando Rojo](https://chessboardfont.com/)|外部演示|作者说明和 Taylor 授权页未提供明确的字体再分发许可。
